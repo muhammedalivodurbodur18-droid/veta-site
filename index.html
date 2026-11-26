@@ -113,6 +113,12 @@ Early access opens before the 2027 launch
 </div>
 </div>
 
+<!-- CONCEPT VIDEO -->
+<div id="concept" style="position:relative;max-width:900px;margin:56px auto 0;padding:0 24px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;align-items:center">
+<div style="font-family:'Geist Mono',monospace;font-size:12px;line-height:1.5;color:#B7A6FF;text-align:center;background:rgba(18,17,23,0.92);border:1px solid #3A3550;border-radius:14px;padding:6px 14px">Concept preview · features shown are in development</div>
+<video id="concept-video" controls="" playsinline="" preload="none" poster="/media/veta-poster.jpg" width="1920" height="1080" aria-label="Veta concept video: checking how a new fishing feature would affect a game project" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border:1px solid #26232F;border-radius:16px;background:#0D0A17"><source src="/media/veta-concept-en.mp4" type="video/mp4"></video>
+</div>
+
 <!-- PRODUCT WINDOW -->
 <div id="product" style="position:relative;max-width:1200px;margin:64px auto 0;padding:0 24px 96px;box-sizing:border-box">
 <div style="background:#0E0D13;border:1px solid #26232F;border-radius:16px;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,0.6),0 0 0 6px rgba(255,255,255,0.02)">
@@ -779,6 +785,12 @@ Early access opens before the 2027 launch
 </div>
 </div>
 
+<!-- CONCEPT VIDEO -->
+<div id="concept" style="position:relative;max-width:900px;margin:56px auto 0;padding:0 24px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;align-items:center">
+<div style="font-family:'Geist Mono',monospace;font-size:12px;line-height:1.5;color:#B7A6FF;text-align:center;background:rgba(18,17,23,0.92);border:1px solid #3A3550;border-radius:14px;padding:6px 14px">Concept preview · features shown are in development</div>
+<video id="concept-video" controls playsinline preload="none" poster="/media/veta-poster.jpg" width="1920" height="1080" aria-label="Veta concept video: checking how a new fishing feature would affect a game project" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border:1px solid #26232F;border-radius:16px;background:#0D0A17"><source src="/media/veta-concept-en.mp4" type="video/mp4"></video>
+</div>
+
 <!-- PRODUCT WINDOW -->
 <div id="product" style="position:relative;max-width:1200px;margin:64px auto 0;padding:0 24px 96px;box-sizing:border-box">
 <div style="background:#0E0D13;border:1px solid #26232F;border-radius:16px;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,0.6),0 0 0 6px rgba(255,255,255,0.02)">
@@ -1264,7 +1276,12 @@ function render() {
   const focused = em && document.activeElement === em;
   if (state.clear) { val = ''; state.clear = false; }
   const y = window.scrollY;
+  const video = document.getElementById('concept-video');
+  const playing = video && !video.paused;
   app.innerHTML = view();
+  // keep the same video element so a redraw does not restart it
+  const fresh = document.getElementById('concept-video');
+  if (video && fresh && video.currentTime > 0) { fresh.replaceWith(video); if (playing) video.play().catch(() => {}); }
   const em2 = document.getElementById('email');
   if (em2) { em2.value = val; if (focused) em2.focus(); }
   window.scrollTo({ top: y, behavior: 'instant' });
